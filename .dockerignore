@@ -1,0 +1,16 @@
+.git
+.env
+__pycache__
+*.pyc
+.claude/
+testes/
+00_GENESIS/
+z_Versoes/
+backups/
+*.zip
+dados/
+.temp/
+docs/
+CLAUDE.md
+README.md
+LICENSE

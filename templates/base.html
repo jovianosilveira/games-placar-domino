@@ -1,0 +1,59 @@
+{% from "_icones.html" import icone %}<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dominó">
+  <title>Dominó</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icones/icone-192.png">
+  <link rel="apple-touch-icon" href="/static/icones/icone-192.png">
+  <script src="/static/js/tema.js"></script>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+</head>
+<body>
+  <header class="faixa">
+    <div class="faixa-topo">
+    <div class="tema-escolha" role="radiogroup" aria-label="Tema da tela">
+      <button type="button" class="tema-opcao" data-tema="claro" aria-label="Tema claro">{{ icone('sol') }}<span>Claro</span></button>
+      <button type="button" class="tema-opcao" data-tema="escuro" aria-label="Tema escuro">{{ icone('lua') }}<span>Escuro</span></button>
+    </div>
+    </div>
+    <h1 class="faixa-pergunta">{% block pergunta %}{% endblock %}</h1>
+    <p class="faixa-sub">{% block sub %}{% endblock %}</p>
+  </header>
+
+  <main class="pagina">
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  {% block barra %}
+  <nav class="barra" aria-label="Navegação">
+    {% for href, nome, ic in [('/sorteio', 'Sorteio', 'pessoas'), ('/partida', 'Partida', 'pedra'), ('/placar', 'Placar', 'trofeu')] %}
+    {% set ativo = aba == nome|lower %}
+    <a href="{{ href }}" class="barra-item{% if ativo %} ativo{% endif %}"{% if ativo %} aria-current="page"{% endif %}>
+      <span class="barra-ic">{{ icone(ic) }}</span><span>{{ nome }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+  {% endblock %}
+
+  <div class="janela-fundo" id="janela-fundo" hidden></div>
+  {% block janelas %}{% endblock %}
+
+  <div class="carregando" id="carregando" hidden>
+    <span class="spinner-circle" aria-hidden="true"></span>
+    <span class="loading-text" id="carregando-texto">Salvando</span>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/js/api.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

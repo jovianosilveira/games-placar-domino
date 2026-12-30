@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block pergunta %}Dominó{% endblock %}
+{% block sub %}Digite a senha para entrar. Este celular fica lembrado.{% endblock %}
+{% block barra %}{% endblock %}
+
+{% block conteudo %}
+<section class="card">
+  <form id="form-entrar" class="campo form-entrar" novalidate>
+    <label for="senha">Senha</label>
+    <div class="linha-senha">
+      <input id="senha" name="senha" type="password" class="input" autocomplete="current-password" enterkeyhint="go">
+      <button type="button" class="btn btn-secundario btn-mostrar" id="btn-mostrar" aria-pressed="false">Mostrar</button>
+    </div>
+    <p class="aviso" id="aviso-entrar" role="alert" hidden></p>
+    <button type="submit" class="btn btn-primario btn-grande">{{ icone('seta') }}<span>Entrar</span></button>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/entrar.js"></script>{% endblock %}

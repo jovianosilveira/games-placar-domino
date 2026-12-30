@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block pergunta %}Quanto está o jogo?{% endblock %}
+{% block sub %}Quem bateu? Toque em Ponto na dupla.{% endblock %}
+
+{% block conteudo %}
+<div class="vz" id="sem-partida" hidden>
+  <span class="vz-circulo">{{ icone('pedra', 'vz-icone') }}</span>
+  <p class="vz-titulo">Nenhuma Partida Aberta</p>
+  <p class="vz-sub">Sorteie as duplas na aba Sorteio para começar.</p>
+</div>
+
+<section class="placar" id="com-partida" hidden>
+  <div class="colunas" id="colunas">
+    <div class="coluna coluna-a" data-lado="A">
+      <div class="time-topo">
+        <p class="time-nomes" id="nomes-A"></p>
+        <p class="time-total" id="total-A">0</p>
+      </div>
+      <button type="button" class="btn btn-primario btn-ponto" data-lado="A">{{ icone('mais') }}<span>Ponto</span></button>
+      <ul class="lista-pontos" id="pontos-A" data-lado="A"></ul>
+    </div>
+    <div class="coluna coluna-b" data-lado="B">
+      <div class="time-topo">
+        <p class="time-nomes" id="nomes-B"></p>
+        <p class="time-total" id="total-B">0</p>
+      </div>
+      <button type="button" class="btn btn-primario btn-ponto btn-time-b" data-lado="B">{{ icone('mais') }}<span>Ponto</span></button>
+      <ul class="lista-pontos" id="pontos-B" data-lado="B"></ul>
+    </div>
+  </div>
+
+  <p class="meta-linha">Meta: <strong id="meta"></strong> pontos</p>
+  <p class="dica">{{ icone('trocar') }}<span>Ponto na dupla errada? Arraste para o outro lado ou toque no lápis.</span></p>
+</section>
+
+<button type="button" class="faixa-saidor" id="faixa-saidor" hidden>
+  <span class="faixa-avatar" id="faixa-avatar" aria-hidden="true"></span>
+  <span class="faixa-texto">
+    <span class="faixa-rotulo">Saidor desta rodada</span>
+    <span class="faixa-nome" id="faixa-nome"></span>
+  </span>
+  <span class="faixa-depois" id="faixa-depois">
+    <span class="faixa-rotulo">Depois</span>
+    <span class="faixa-proximo" id="faixa-proximo"></span>
+  </span>
+</button>
+
+<template id="tpl-ponto">
+  <li class="ponto">
+    <span class="ponto-alca">{{ icone('alca') }}</span>
+    <span class="ponto-valor"></span>
+    <button type="button" class="btn-icone btn-lapis">{{ icone('lapis') }}</button>
+  </li>
+</template>
+{% endblock %}
+
+{% block janelas %}
+<div class="janela" id="janela-ponto" role="dialog" aria-modal="true" aria-labelledby="titulo-ponto" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-ponto">Ponto</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <form class="janela-corpo" id="form-ponto" novalidate>
+    <label class="rotulo" for="valor-ponto">Quantos pontos?</label>
+    <input id="valor-ponto" class="input input-numero" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off">
+    <div class="rapidos" id="rapidos">
+      <button type="button" class="rapido" data-valor="5">5</button>
+      <button type="button" class="rapido" data-valor="10">10</button>
+      <button type="button" class="rapido" data-valor="15">15</button>
+      <button type="button" class="rapido" data-valor="20">20</button>
+      <button type="button" class="rapido" data-valor="25">25</button>
+      <button type="button" class="rapido" data-valor="30">30</button>
+      <button type="button" class="rapido" data-valor="40">40</button>
+      <button type="button" class="rapido" data-valor="50">50</button>
+    </div>
+    <p class="aviso" id="aviso-ponto" role="alert" hidden></p>
+  </form>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
+    <button type="submit" form="form-ponto" class="btn btn-primario">Salvar ponto</button>
+  </div>
+</div>
+
+<div class="janela" id="janela-editar" role="dialog" aria-modal="true" aria-labelledby="titulo-editar" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-editar">Editar ponto</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <form class="janela-corpo" id="form-editar" novalidate>
+    <p class="texto-medio">Dupla: <strong id="editar-dupla"></strong></p>
+    <label class="rotulo" for="valor-editar">Pontos</label>
+    <input id="valor-editar" class="input input-numero" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off">
+    <button type="button" class="btn btn-secundario btn-largo" id="btn-passar">{{ icone('trocar') }}<span id="btn-passar-texto">Passar para a outra dupla</span></button>
+    <button type="button" class="btn btn-perigo-leve btn-largo" id="btn-apagar">{{ icone('lixeira') }}<span id="btn-apagar-texto">Apagar ponto</span></button>
+    <p class="aviso" id="aviso-editar" role="alert" hidden></p>
+  </form>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
+    <button type="submit" form="form-editar" class="btn btn-primario">Salvar</button>
+  </div>
+</div>
+
+<div class="janela" id="janela-saidor" role="dialog" aria-modal="true" aria-labelledby="titulo-saidor" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-saidor">Quem foi o saidor da primeira rodada?</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <div class="janela-corpo">
+    <p class="texto-medio" id="saidor-ajuda"></p>
+    <div class="saidor-nomes" id="saidor-nomes"></div>
+  </div>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" id="btn-saidor-voltar" hidden>Voltar</button>
+    <button type="button" class="btn btn-secundario" data-fechar>Agora não</button>
+  </div>
+</div>
+
+<div class="janela" id="janela-venceu" role="dialog" aria-modal="true" aria-labelledby="titulo-venceu" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-venceu">Fim de partida</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <div class="janela-corpo venceu">
+    <span class="venceu-icone">{{ icone('trofeu') }}</span>
+    <p class="venceu-nomes" id="venceu-nomes"></p>
+    <p class="venceu-placar" id="venceu-placar"></p>
+  </div>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" id="btn-novo-sorteio">Novo sorteio</button>
+    <button type="button" class="btn btn-primario" id="btn-revanche">Revanche</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/partida.js"></script>{% endblock %}

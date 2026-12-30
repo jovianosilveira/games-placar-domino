@@ -1,0 +1,135 @@
+/* Tokens do Dominó. A cor da marca mora só aqui. Tema claro e escuro.
+   Visual de aplicativo de celular: Poppins, cantos 24/14/10,
+   sombra suave, faixa da marca no alto e folha clara por cima. */
+:root {
+  --accent: #1F7A4D;
+  --accent-hover: #175938;
+  --accent-escura: #0C311F;
+  --accent-suave: #E7F8F0;
+  --accent-suave-forte: #D3F0E1;
+  --accent-soft: rgba(31, 122, 77, 0.12);
+  --accent-sombra: rgba(31, 122, 77, 0.15);
+  --accent-texto: #1F7A4D;
+  --texto-sobre-accent: #FFFFFF;
+
+  /* Faixa do alto */
+  --faixa: #1F7A4D;
+  --faixa-brilho: rgba(96, 214, 152, 0.45);
+  --faixa-texto: #FFFFFF;
+  --faixa-apoio: rgba(255, 255, 255, 0.82);
+  --faixa-trilho: rgba(0, 0, 0, 0.18);
+
+  /* Dupla B: âmbar, para as duas colunas não se confundirem */
+  --b: #8A4B00;
+  --b-forte: #A35A00;
+  --b-suave: #FFF3DE;
+  --b-sobre: #FFFFFF;
+
+  --bg: #FAF8F3;
+  --surface: #FFFFFF;
+  --surface-2: #F2F0EA;
+  --borda: rgba(30, 36, 32, 0.10);
+  --tocado: rgba(31, 122, 77, 0.07);
+  --texto: #1E2420;
+  --texto-suave: #5F6661;
+  --perigo: #B42318;
+  --perigo-suave: #FDECEA;
+  --ligado: #16a34a;
+  --sw-off: #D5D2CA;
+  --scrim: rgba(20, 26, 22, 0.42);
+  --recado: #1E2420;
+  --recado-texto: #FFFFFF;
+
+  --font: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-titulo: var(--font);
+
+  --fs-sm: 15px;
+  --fs-base: 18px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 30px;
+  --fs-placar: 64px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* Cantos: cartão e folha 24; o que mora dentro, 14; miúdo, 10. Ação é pílula. */
+  --c1: 24px;
+  --c2: 14px;
+  --c3: 10px;
+  --raio-sm: var(--c3);
+  --raio: var(--c2);
+  --raio-lg: var(--c1);
+  --raio-full: 9999px;
+
+  --elev: 0 1px 2px rgba(20, 30, 25, 0.05), 0 8px 24px rgba(12, 49, 31, 0.08);
+  --elev-baixa: 0 1px 2px rgba(20, 30, 25, 0.06), 0 2px 8px rgba(12, 49, 31, 0.06);
+  --sombra-sm: var(--elev-baixa);
+  --sombra-janela: 0 -8px 40px rgba(12, 49, 31, 0.18);
+  --solta: cubic-bezier(.23, 1, .32, 1);
+
+  --alvo: 56px;
+  --barra-h: 73px;
+  --faixa-h: 60px;
+  --coluna-max: 480px;
+
+  --z-base: 0;
+  --z-folha: 1;
+  --z-sticky: 200;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+
+  color-scheme: light;
+}
+
+@supports (corner-shape: squircle) {
+  :root { --c1: 34px; --c2: 20px; --c3: 16px; }
+}
+
+:root[data-tema="escuro"] {
+  --accent: #34B27A;
+  --accent-hover: #4CC58D;
+  --accent-escura: #CFF5E2;
+  --accent-suave: #15291F;
+  --accent-suave-forte: #1C3A2B;
+  --accent-soft: rgba(52, 178, 122, 0.16);
+  --accent-texto: #5CCB97;
+  --texto-sobre-accent: #06120C;
+
+  --faixa: #123323;
+  --faixa-brilho: rgba(52, 178, 122, 0.35);
+  --faixa-texto: #F1F2EE;
+  --faixa-apoio: rgba(241, 242, 238, 0.72);
+  --faixa-trilho: rgba(0, 0, 0, 0.3);
+
+  --b: #F2B35E;
+  --b-forte: #E9A13F;
+  --b-suave: #2C2113;
+  --b-sobre: #1B1206;
+
+  --bg: #0F1211;
+  --surface: #191D1B;
+  --surface-2: #232825;
+  --borda: rgba(255, 255, 255, 0.08);
+  --tocado: rgba(52, 178, 122, 0.10);
+  --texto: #F1F2EE;
+  --texto-suave: #A9B0AB;
+  --perigo: #F97066;
+  --perigo-suave: #3A1715;
+  --ligado: #22c55e;
+  --sw-off: #4A504C;
+  --scrim: rgba(0, 0, 0, 0.62);
+  --recado: #F1F2EE;
+  --recado-texto: #0F1211;
+
+  --elev: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --elev-baixa: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sombra-janela: 0 -8px 40px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}

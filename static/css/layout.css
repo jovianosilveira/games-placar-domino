@@ -1,0 +1,101 @@
+/* Casca de aplicativo: faixa da marca no alto, folha clara por cima, abas embaixo. */
+body {
+  max-width: var(--coluna-max);
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.faixa {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: calc(var(--sp-4) + env(safe-area-inset-top)) 20px 52px;
+  background: var(--faixa);
+  color: var(--faixa-texto);
+}
+.faixa::before {
+  content: "";
+  position: absolute;
+  right: -110px;
+  bottom: -90px;
+  width: 360px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--faixa-brilho), transparent);
+  pointer-events: none;
+}
+.faixa > * { position: relative; }
+
+.faixa-topo { display: flex; justify-content: flex-end; }
+
+.faixa-pergunta {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-2xl);
+  line-height: 1.15;
+  color: var(--faixa-texto);
+}
+.faixa-sub {
+  max-width: 300px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--faixa-apoio);
+}
+
+.pagina {
+  position: relative;
+  z-index: var(--z-folha);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  margin-top: -28px;
+  padding: var(--sp-5) var(--sp-4) calc(var(--barra-h) + var(--sp-6) + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  background: var(--bg);
+  min-width: 0;
+}
+.pagina > * { min-width: 0; }
+
+/* Abas embaixo, no alcance do polegar */
+.barra {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--coluna-max);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: var(--sp-1) var(--sp-3) calc(var(--sp-1) + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--borda);
+  z-index: var(--z-sticky);
+}
+
+.barra-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: opacity .12s;
+}
+.barra-item:active { opacity: .6; }
+.barra-ic {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 32px;
+  border-radius: 16px;
+  transition: background-color .15s;
+}
+.barra-item .ic { width: 26px; height: 26px; }
+.barra-item.ativo { color: var(--accent-texto); font-weight: 600; }
+.barra-item.ativo .barra-ic { background: var(--accent-suave-forte); }

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block pergunta %}Quem está ganhando?{% endblock %}
+{% block sub %}Partidas vencidas por cada dupla.{% endblock %}
+
+{% block conteudo %}
+<div class="vz" id="placar-vazio" hidden>
+  <span class="vz-circulo">{{ icone('trofeu', 'vz-icone') }}</span>
+  <p class="vz-titulo">Nenhuma Partida Vencida</p>
+  <p class="vz-sub">Quando uma dupla chegar na meta, a vitória aparece aqui.</p>
+</div>
+
+<section class="card" id="placar-duplas" hidden>
+  <h2 class="secao-titulo">Vitórias por dupla</h2>
+  <ol class="ranking" id="lista-duplas"></ol>
+</section>
+
+<section class="card" id="placar-partidas" hidden>
+  <h2 class="secao-titulo">Partidas</h2>
+  <ul class="historico" id="lista-partidas"></ul>
+</section>
+
+<button type="button" class="btn btn-perigo-leve btn-largo" id="btn-zerar-placar" hidden>{{ icone('lixeira') }}<span>Zerar placar</span></button>
+
+<template id="tpl-dupla-placar">
+  <li class="ranking-linha">
+    <span class="ranking-pos"></span>
+    <span class="ranking-nome"></span>
+    <span class="ranking-num"></span>
+  </li>
+</template>
+
+<template id="tpl-partida-placar">
+  <li class="historico-linha">
+    <p class="historico-venc"><span class="historico-nomes"></span> <span class="historico-pontos"></span></p>
+    <p class="historico-perd"></p>
+    <p class="historico-quando"></p>
+  </li>
+</template>
+{% endblock %}
+
+{% block janelas %}
+<div class="janela" id="janela-zerar-placar" role="dialog" aria-modal="true" aria-labelledby="titulo-zerar-placar" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-zerar-placar">Zerar o placar?</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <div class="janela-corpo">
+    <p class="texto-grande">Apaga todas as vitórias contadas até agora.</p>
+    <p class="texto-medio">A partida em andamento continua. Não tem como desfazer.</p>
+  </div>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
+    <button type="button" class="btn btn-perigo" id="btn-confirmar-zerar-placar">Zerar</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/placar.js"></script>{% endblock %}

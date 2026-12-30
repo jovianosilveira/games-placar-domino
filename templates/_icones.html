@@ -1,0 +1,34 @@
+{# Ícones desenhados em SVG, sem CDN. Cor e tamanho pelo CSS (.ic). #}
+{% macro icone(nome, extra="") -%}
+<svg class="ic{% if extra %} {{ extra }}{% endif %}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+{%- if nome == 'pessoas' -%}
+<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.8.3 5 2.3 5 5.3"/>
+{%- elif nome == 'pedra' -%}
+<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M7 12h10"/><circle class="ic-cheio" cx="12" cy="7.2" r="1.2"/><circle class="ic-cheio" cx="10" cy="15.2" r="1.2"/><circle class="ic-cheio" cx="14" cy="18.2" r="1.2"/>
+{%- elif nome == 'embaralhar' -%}
+<path d="M3 7h3c4 0 6 10 10 10h5"/><path d="M18 14l3 3-3 3"/><path d="M3 17h3c1.5 0 2.7-1.4 3.7-3.2"/><path d="M14.3 10.2C15.3 8.4 16.5 7 18 7h3"/><path d="M18 4l3 3-3 3"/>
+{%- elif nome == 'lapis' -%}
+<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>
+{%- elif nome == 'lixeira' -%}
+<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>
+{%- elif nome == 'mais' -%}
+<path d="M12 5v14M5 12h14"/>
+{%- elif nome == 'fechar' -%}
+<path d="M6 6l12 12M18 6L6 18"/>
+{%- elif nome == 'trocar' -%}
+<path d="M4 8h15l-3-3"/><path d="M20 16H5l3 3"/>
+{%- elif nome == 'trofeu' -%}
+<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4"/><path d="M12 13v4M8 20h8"/>
+{%- elif nome == 'alca' -%}
+<circle class="ic-cheio" cx="9" cy="6" r="1.3"/><circle class="ic-cheio" cx="15" cy="6" r="1.3"/><circle class="ic-cheio" cx="9" cy="12" r="1.3"/><circle class="ic-cheio" cx="15" cy="12" r="1.3"/><circle class="ic-cheio" cx="9" cy="18" r="1.3"/><circle class="ic-cheio" cx="15" cy="18" r="1.3"/>
+{%- elif nome == 'sol' -%}
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+{%- elif nome == 'lua' -%}
+<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+{%- elif nome == 'seta' -%}
+<path d="M5 12h14M13 6l6 6-6 6"/>
+{%- elif nome == 'voltar' -%}
+<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}

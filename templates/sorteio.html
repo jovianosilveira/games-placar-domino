@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block pergunta %}Quem joga hoje?{% endblock %}
+{% block sub %}Ponha os nomes da mesa e sorteie as duplas.{% endblock %}
+
+{% block conteudo %}
+<section class="card">
+  <h2 class="secao-titulo">Jogadores</h2>
+  <form id="form-jogador" class="linha-add" novalidate>
+    <div class="campo campo-cresce">
+      <label for="nome">Nome do jogador</label>
+      <input id="nome" name="nome" class="input" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+    </div>
+    <div class="campo">
+      <label aria-hidden="true">&nbsp;</label>
+      <button class="btn btn-primario btn-add" type="submit" aria-label="Adicionar jogador">{{ icone('mais') }}<span>Adicionar</span></button>
+    </div>
+  </form>
+  <p class="aviso" id="aviso-jogador" role="alert" hidden></p>
+
+  <ul class="lista-jogadores" id="lista-jogadores"></ul>
+  <div class="vz vz-inline" id="vazio-jogadores" hidden>
+    <span class="vz-circulo">{{ icone('pessoas', 'vz-icone') }}</span>
+    <p class="vz-titulo">Nenhum Jogador Cadastrado</p>
+    <p class="vz-sub">Digite o nome de quem vai jogar e toque em Adicionar.</p>
+  </div>
+</section>
+
+<button type="button" class="btn btn-primario btn-grande" id="btn-sortear">{{ icone('embaralhar') }}<span>Sortear duplas</span></button>
+<p class="aviso" id="aviso-sorteio" role="alert" hidden></p>
+
+<section class="resultado" id="resultado" hidden>
+  <h2 class="secao-titulo">Duplas sorteadas</h2>
+  <div class="grade-duplas" id="grade-duplas"></div>
+  <p class="sobra" id="sobra" hidden></p>
+  <div class="acoes">
+    <button type="button" class="btn btn-primario" id="btn-comecar">{{ icone('seta') }}<span>Começar partida</span></button>
+    <button type="button" class="btn btn-secundario" id="btn-ressortear">{{ icone('embaralhar') }}<span>Sortear de novo</span></button>
+    <button type="button" class="btn btn-perigo-leve" id="btn-zerar">{{ icone('lixeira') }}<span>Zerar</span></button>
+  </div>
+</section>
+
+<template id="tpl-jogador">
+  <li class="cv-row">
+    <span class="avatar" aria-hidden="true"></span>
+    <span class="jog-nome"></span>
+    <span class="joga-rotulo">Joga</span>
+    <span class="cv-sw"><input type="checkbox"><label></label></span>
+    <button type="button" class="btn-icone btn-remover">{{ icone('lixeira') }}</button>
+  </li>
+</template>
+
+<template id="tpl-dupla">
+  <div class="card-dupla">
+    <p class="dupla-titulo"></p>
+    <p class="dupla-nomes"></p>
+  </div>
+</template>
+{% endblock %}
+
+{% block janelas %}
+<div class="janela" id="janela-comecar" role="dialog" aria-modal="true" aria-labelledby="titulo-comecar" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-comecar">Começar partida</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <div class="janela-corpo">
+    <div class="versus">
+      <p class="versus-a" id="comecar-a"></p>
+      <p class="versus-x">contra</p>
+      <p class="versus-b" id="comecar-b"></p>
+    </div>
+    <p class="rotulo">Meta da partida</p>
+    <div class="opcoes" role="radiogroup" aria-label="Meta da partida" id="opcoes-meta">
+      <button type="button" class="opcao on" data-meta="100" aria-checked="true" role="radio">100</button>
+      <button type="button" class="opcao" data-meta="150" aria-checked="false" role="radio">150</button>
+      <button type="button" class="opcao" data-meta="200" aria-checked="false" role="radio">200</button>
+    </div>
+    <p class="aviso" id="aviso-comecar" role="alert" hidden></p>
+  </div>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
+    <button type="button" class="btn btn-primario" id="btn-confirmar-comecar">Começar</button>
+  </div>
+</div>
+
+<div class="janela" id="janela-remover" role="dialog" aria-modal="true" aria-labelledby="titulo-remover" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-remover">Remover jogador</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <div class="janela-corpo">
+    <p class="texto-grande">Tirar <strong id="remover-nome"></strong> da lista?</p>
+  </div>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
+    <button type="button" class="btn btn-perigo" id="btn-confirmar-remover">Remover</button>
+  </div>
+</div>
+
+<div class="janela" id="janela-zerar" role="dialog" aria-modal="true" aria-labelledby="titulo-zerar" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-zerar">Zerar tudo?</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <div class="janela-corpo">
+    <p class="texto-grande">Apaga os nomes, as duplas sorteadas e a partida em andamento.</p>
+    <p class="texto-medio">O placar de vitórias continua. Não tem como desfazer.</p>
+  </div>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
+    <button type="button" class="btn btn-perigo" id="btn-confirmar-zerar">Zerar</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/sorteio.js"></script>{% endblock %}
