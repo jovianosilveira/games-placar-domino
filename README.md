@@ -74,7 +74,53 @@ Abra `http://127.0.0.1:5000`. O banco SQLite é criado sozinho em `dados/app.db`
 
 `COOKIE_SEGURO=0` serve só para rodar sem HTTPS no próprio computador. Na internet, deixe sem definir.
 
-## Publicar na internet (Docker)
+## Publicar no EasyPanel pelo Git (o jeito fácil)
+
+Sem baixar nada no computador: o EasyPanel puxa o código direto daqui do GitHub e monta tudo pelo `Dockerfile`.
+
+**Antes de começar, gere a chave secreta** (uma vez só). Qualquer um destes comandos serve:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+openssl rand -hex 32
+```
+
+Guarde o resultado: são 64 letras e números.
+
+**No EasyPanel:**
+
+1. **Crie o serviço.** Abra o seu projeto, clique em **+ Serviço** e escolha **App**. Dê um nome, por exemplo `domino`.
+2. **Fonte.** Na aba **Git**, preencha:
+   - **URL do Repositório:** `https://github.com/jovianosilveira/games-placar-domino.git` (ou o endereço da sua cópia, veja o passo 8)
+   - **Ramo:** `main`
+   - **Caminho de Compilação:** digite `/`. A barra cinza que aparece no campo é só a dica: sem digitar, dá "Erro de Validação".
+
+   Clique em **Guardar**. Em **Construção**, deixe **Dockerfile** marcado.
+3. **Ambiente.** Cole as variáveis e clique em **Guardar**:
+   ```
+   SECRET_KEY=a_chave_de_64_caracteres_que_voce_gerou
+   SENHA_MASTER=a_senha_da_turma
+   ```
+   Sem `SENHA_MASTER`, o app abre sem senha.
+4. **Armazenamento.** Clique em **Montagem de Volume** (não em Bind). **Nome:** `dados`. **Caminho de Montagem:** `/app/dados`. É onde mora o banco: sem isso, o placar some a cada atualização.
+5. **Domínios.** No domínio do serviço, a porta tem que ser `5000`.
+6. **Implantar.** Clique no botão verde **Implantar**. Quando a bolinha do serviço ficar verde, abra o domínio no celular.
+7. **Conferir.** O endereço `/health` do seu domínio responde `{"ok":true}`.
+
+**Atualizar:** clique em **Implantar** de novo. O EasyPanel baixa a versão mais nova do ramo `main`.
+
+**8. Atualizar sozinho (opcional).** Funciona no repositório que é seu:
+
+1. Aqui no GitHub, clique em **Fork** para ter a sua cópia e use o endereço dela no passo 2.
+2. No EasyPanel, abra **Implantações** e copie o link de **Gatilho de Implantação**.
+3. No GitHub, na sua cópia: **Settings > Webhooks > Add webhook**.
+   - **Payload URL:** o link copiado
+   - **Content type:** `application/json`
+   - Deixe marcado **Just the push event** e clique em **Add webhook**.
+
+Pronto: cada mudança enviada para o `main` publica sozinha. O link do gatilho funciona como uma senha: não publique ele.
+
+## Publicar com Docker (outro servidor)
 
 O projeto já vem com `Dockerfile` (Python 3.12, gunicorn com 1 worker, usuário sem root e teste de saúde em `/health`).
 
@@ -90,16 +136,8 @@ docker run -d --name placar-domino -p 5000:5000 \
 Três cuidados:
 
 1. **Volume em `/app/dados`.** É onde mora o banco. Sem volume, o placar some quando o container é recriado.
-2. **HTTPS na frente.** O cookie de sessão sai marcado como seguro. Use um proxy com HTTPS (Caddy, Traefik, Nginx, EasyPanel, Coolify).
+2. **HTTPS na frente.** O cookie de sessão sai marcado como seguro. Use um proxy com HTTPS (Caddy, Traefik, Nginx, Coolify).
 3. **Um worker só.** O SQLite e o limite de tentativas ficam num processo. Para mais acessos, aumente as threads, não os workers.
-
-### No EasyPanel
-
-1. Crie um serviço **App** e suba o código (pelo GitHub ou em ZIP). O EasyPanel usa o `Dockerfile` sozinho.
-2. Em **Ambiente**, coloque `SECRET_KEY` e, se quiser senha, `SENHA_MASTER`.
-3. Em **Armazenamento**, crie uma **Montagem de Volume** (não Bind) com o caminho `/app/dados`.
-4. Em **Domínios**, aponte para a porta `5000` com HTTPS.
-5. Clique em **Implantar**. A bolinha fica verde quando o `/health` responde.
 
 ## Variáveis de ambiente
 
