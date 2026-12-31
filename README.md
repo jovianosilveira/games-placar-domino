@@ -5,7 +5,7 @@
 # Placar de Dominó
 
 [![](https://img.shields.io/badge/Autor-Joviano_Silveira-red.svg)](https://www.joviano.com/)
-[![](https://img.shields.io/badge/Feito_na-F%C3%A1brica_de_Apps-orange.svg)](https://www.joviano.com/vitrine/mentoria-fabrica)
+[![](https://img.shields.io/badge/Feito_na-F%C3%A1brica_de_Apps-orange.svg)](https://link.joviano.com/gh-domino)
 [![](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![](https://img.shields.io/badge/Flask-3.1-black.svg)](https://flask.palletsprojects.com/)
 [![](https://img.shields.io/badge/SQLite-banco_local-blueviolet.svg)](https://www.sqlite.org/)
@@ -230,12 +230,16 @@ Stack: Python, Flask 3.1, SQLite, gunicorn, HTML, CSS e JavaScript puros, sem fr
 ## Feito na Fábrica de Apps
 
 <p align="center">
-  <a href="https://www.joviano.com/vitrine/mentoria-fabrica"><img src="https://raw.githubusercontent.com/jovianosilveira/img/master/fabrica-de-apps/propaganda.jpg" alt="Fábrica de Apps, mentoria com Joviano Silveira: construa o seu app com IA, do problema real até o ar, com o método GENESIS"></a>
+  <a href="https://link.joviano.com/gh-domino"><img src="https://raw.githubusercontent.com/jovianosilveira/img/master/fabrica-de-apps/propaganda.jpg" alt="Fábrica de Apps, mentoria com Joviano Silveira: construa o seu app com IA, do problema real até o ar, com o método GENESIS"></a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/jovianosilveira/img/master/fabrica-de-apps/quem-criou.jpg" alt="Joviano Silveira, quem criou a Fábrica de Apps: educador, criador, sempre aprendiz, trabalha com dados de contabilidade desde 2006 e é Microsoft MVP em Data Platform desde 2022">
 </p>
 
 Este app foi feito com IA e com o **método GENESIS**, o mesmo que se usa na **Fábrica de Apps**, a mentoria do Joviano Silveira. Lá você constrói o seu próprio sistema, do problema real até o app no ar, com aulas ao vivo, Hot Seat, grupo e apoio individual. Não precisa saber programar: precisa querer construir.
 
-**[Conheça a mentoria Fábrica de Apps](https://www.joviano.com/vitrine/mentoria-fabrica)**
+**[Conheça a mentoria Fábrica de Apps](https://link.joviano.com/gh-domino)**
 
 ## Licença
 
