@@ -17,6 +17,8 @@
 
 Aplicativo web para a mesa de dominó em duplas: **sorteia as duplas**, **marca os pontos** da partida, mostra **quem sai em cada rodada** e guarda o **placar de vitórias** da noite.
 
+Como ele nasceu, numa mesa de dominó em família, está no [artigo do blog](https://www.joviano.com/blog/app-placar-domino). Faz parte do [ia-projetos](https://github.com/jovianosilveira/ia-projetos), o índice dos projetos abertos do Joviano Silveira.
+
 Foi feito para o celular, com cara de aplicativo, letra grande e botões grandes, pensando em quem tem 50 ou 60 anos e não quer se perder em menu. Tudo fica salvo no servidor: fechou o navegador ou acabou a bateria, o placar continua lá.
 
 <p align="center">
