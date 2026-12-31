@@ -36,9 +36,42 @@
     document.getElementById('meta').textContent = p.meta;
     desenharPontos('A');
     desenharPontos('B');
+    desenharCorrecao();
     desenharSaidor();
     conferirVitoria();
   }
+
+  // ---------- Correção de partida reaberta pelo placar ----------
+  var avisoCorrigindo = document.getElementById('aviso-corrigindo');
+
+  function desenharCorrecao() {
+    avisoCorrigindo.hidden = !partida.corrigindo;
+    if (!partida.corrigindo) return;
+    document.getElementById('corrigindo-situacao').textContent = partida.vencedora
+      ? 'Assim fica vitória de ' + nomesDupla(partida, partida.vencedora) + ', ' +
+        partida.total_a + ' a ' + partida.total_b + '.'
+      : 'Nenhuma dupla chegou em ' + partida.meta + ' ainda.';
+  }
+
+  document.getElementById('btn-salvar-correcao').addEventListener('click', async function () {
+    if (!partida.vencedora) {
+      D.toast('Nenhuma dupla chegou em ' + partida.meta + '. Confira os pontos.', 'erro');
+      return;
+    }
+    var botao = this;
+    botao.disabled = true;
+    try {
+      await D.api('POST', '/api/partidas/' + partida.id + '/encerrar', {}, 'Salvando a correção');
+      window.location.href = '/placar';
+    } catch (e) {
+      D.toast(e.message, 'erro');
+      botao.disabled = false;
+    }
+  });
+
+  document.getElementById('btn-ajuda-ponto').addEventListener('click', function () {
+    D.abrirJanela('janela-ajuda-ponto');
+  });
 
   function desenharPontos(lado) {
     var ul = document.getElementById('pontos-' + lado);
@@ -71,7 +104,7 @@
 
   function desenharSaidor() {
     var temPonto = partida.pontos.length > 0;
-    var mostrar = !!partida.ordem || temPonto;
+    var mostrar = !partida.corrigindo && (!!partida.ordem || temPonto);
     faixa.hidden = !mostrar;
     document.body.classList.toggle('com-faixa', mostrar);
     if (!mostrar) return;
@@ -349,6 +382,7 @@
 
   // ---------- Fim de partida ----------
   function conferirVitoria() {
+    if (partida.corrigindo) return; // na correção quem fecha é o Salvar correção
     if (!partida.vencedora) { vitoriaMostrada = null; return; }
     var chave = partida.id + '-' + partida.vencedora + '-' + partida.total_a + '-' + partida.total_b;
     if (vitoriaMostrada === chave) return;

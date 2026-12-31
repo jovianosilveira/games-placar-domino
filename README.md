@@ -18,26 +18,29 @@ Foi feito para o celular, com cara de aplicativo, letra grande e botões grandes
 ## O que ele faz
 
 **Sorteio**
-- Digite o nome de quem está na mesa. A chave **Joga** liga e desliga quem entra no sorteio.
-- **Sortear duplas** forma as duplas ao acaso. Com número ímpar, alguém fica de fora e o app avisa quem.
+- Digite o nome de quem está na mesa, até 4 jogadores. A chave **Joga** liga e desliga quem entra no sorteio.
+- **Lápis** ao lado do nome corrige um nome digitado errado. A correção vale também nas duplas, na partida e no placar.
+- **Sortear duplas** forma as duplas ao acaso.
+- **Escolher duplas** monta na mão: toque em duas pessoas e elas viram a Dupla 1; as outras duas viram a Dupla 2.
 - **Começar partida** com meta de 100 (já marcada), 150 ou 200 pontos.
 - **Zerar** apaga os nomes, as duplas e a partida em andamento, para começar do zero.
 
 **Partida**
 - **+ Ponto** em cada dupla, com atalhos de 5, 10, 15, 20, 25, 30, 40 e 50.
 - **Lápis** ao lado de cada ponto para corrigir o valor, passar para a outra dupla ou apagar.
-- **Arrastar** o ponto de uma coluna para a outra também troca de dupla.
+- **Arrastar** o ponto de uma coluna para a outra também troca de dupla. O ícone de informação ao lado da meta explica como.
 - **Saidor da rodada:** depois do primeiro ponto, o app pergunta quem saiu na primeira rodada e quem é o próximo da mesa. A partir daí, a faixa acima do menu mostra *quem sai agora* e *quem sai depois*. Cada ponto lançado fecha uma rodada e passa a vez. Apagou um ponto, o saidor volta sozinho. Tocar na faixa corrige a ordem.
 - Quando uma dupla chega na meta: **Revanche** (mesmas duplas, placar zerado) ou **Novo sorteio**.
 
 **Placar**
 - Vitórias por dupla, da que mais ganhou para a que menos ganhou.
 - Lista das partidas: quem venceu, o placar final, contra quem, dia e hora.
+- **Lápis** em cada partida reabre a partida para passar um ponto para a dupla certa. **Salvar correção** volta ao placar com a vitória certa.
 - **Zerar placar** começa a contagem de novo.
 
 **Em todas as telas**
 - Tema **Claro** ou **Escuro**, guardado no celular.
-- Instala como aplicativo: no Chrome do celular, menu ⋮ e depois **Adicionar à tela inicial**.
+- Instala como aplicativo e abre em tela cheia: no Chrome do celular, menu ⋮ e depois **Adicionar à tela inicial**.
 - **Senha master** opcional: cada celular digita uma vez e fica lembrado por 1 ano.
 
 ## Rodar no seu computador

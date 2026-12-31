@@ -184,6 +184,59 @@
 }
 .joga-rotulo { font-size: 14px; color: var(--texto-suave); }
 
+/* Nome do jogador: o toque no nome (ou no lápis ao lado) abre a correção */
+.jog-nome-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  min-height: var(--alvo);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  text-align: left;
+  cursor: pointer;
+}
+.jog-nome-btn .jog-nome { flex: 0 1 auto; }
+.jog-nome-btn .jog-lapis { width: 20px; height: 20px; flex: none; color: var(--texto-suave); }
+.jog-nome-btn:active .jog-lapis { color: var(--accent-texto); }
+.mesa-cheia { color: var(--texto-suave); font-size: 16px; line-height: 1.4; }
+
+/* Escolher duplas na mão */
+.escolher-nomes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.escolher-nomes .btn {
+  min-height: 64px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--c2);
+  background: var(--surface-2);
+  color: var(--texto);
+  font-size: var(--fs-base);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.escolher-nomes .btn.on { background: var(--accent-suave); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-escura); }
+.escolher-duplas { display: flex; flex-direction: column; gap: var(--sp-2); }
+.escolher-dupla {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--alvo);
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--c2);
+  background: var(--accent-suave);
+  color: var(--texto);
+  font-size: var(--fs-base);
+  text-align: left;
+  cursor: pointer;
+}
+.escolher-dupla.dupla-b { background: var(--b-suave); }
+.escolher-dupla-texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.escolher-dupla-texto strong { display: block; font-size: 14px; color: var(--texto-suave); font-weight: 600; }
+.escolher-dupla .ic { width: 22px; height: 22px; flex: none; color: var(--texto-suave); }
+
 /* Liga/desliga: trio span.cv-sw + input + label */
 .cv-sw { position: relative; display: inline-block; width: 42px; height: 24px; flex: none; }
 .cv-sw input { display: none; }
@@ -401,17 +454,15 @@ body.com-faixa .toast { bottom: calc(var(--barra-h) + var(--faixa-h) + var(--sp-
   font-size: 16px;
 }
 .meta-linha strong { color: var(--texto); }
-.dica {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-2);
-  margin-top: -8px;
-  color: var(--texto-suave);
-  font-size: 14px;
-  text-align: center;
-}
-.dica .ic { width: 20px; height: 20px; }
+.meta-barra { display: flex; align-items: center; justify-content: center; gap: var(--sp-1); margin-top: -8px; }
+.meta-barra .meta-linha { align-self: auto; }
+.ajuda-item { display: flex; align-items: flex-start; gap: var(--sp-3); font-size: var(--fs-base); line-height: 1.4; }
+.ajuda-item .ic { width: 24px; height: 24px; flex: none; margin-top: 2px; color: var(--accent-texto); }
+
+/* Partida reaberta pelo placar */
+.corrigindo { display: flex; flex-direction: column; gap: var(--sp-2); box-shadow: inset 0 0 0 2px var(--accent); }
+.corrigindo-titulo { font-size: var(--fs-lg); font-weight: 700; }
+.corrigindo .btn { margin-top: var(--sp-1); }
 
 /* ---------- Placar de vitórias ---------- */
 .ranking, .historico { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
@@ -427,7 +478,8 @@ body.com-faixa .toast { bottom: calc(var(--barra-h) + var(--faixa-h) + var(--sp-
 .ranking-nome { flex: 1; min-width: 0; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .ranking-num { flex: none; min-width: 44px; text-align: right; font-size: 32px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .ranking-linha.lider .ranking-pos, .ranking-linha.lider .ranking-num { color: var(--accent-texto); }
-.historico-linha { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid var(--borda); }
+.historico-linha { display: flex; align-items: center; gap: var(--sp-2); padding: 12px 0; border-top: 1px solid var(--borda); }
+.historico-texto { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .historico-linha:first-child { border-top: 0; padding-top: 0; }
 .historico-venc { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .historico-pontos { color: var(--accent-texto); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }

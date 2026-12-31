@@ -31,14 +31,33 @@
 
 <template id="tpl-partida-placar">
   <li class="historico-linha">
-    <p class="historico-venc"><span class="historico-nomes"></span> <span class="historico-pontos"></span></p>
-    <p class="historico-perd"></p>
-    <p class="historico-quando"></p>
+    <div class="historico-texto">
+      <p class="historico-venc"><span class="historico-nomes"></span> <span class="historico-pontos"></span></p>
+      <p class="historico-perd"></p>
+      <p class="historico-quando"></p>
+    </div>
+    <button type="button" class="btn-icone btn-corrigir">{{ icone('lapis') }}</button>
   </li>
 </template>
 {% endblock %}
 
 {% block janelas %}
+<div class="janela" id="janela-corrigir" role="dialog" aria-modal="true" aria-labelledby="titulo-corrigir" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-corrigir">Corrigir esta partida?</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <div class="janela-corpo">
+    <p class="texto-grande"><strong id="corrigir-venc"></strong> contra <strong id="corrigir-perd"></strong></p>
+    <p class="texto-medio">A partida volta para a tela Partida. Arraste o ponto para a dupla certa e toque em Salvar correção.</p>
+    <p class="aviso" id="aviso-corrigir" role="alert" hidden></p>
+  </div>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
+    <button type="button" class="btn btn-primario" id="btn-confirmar-corrigir">Corrigir</button>
+  </div>
+</div>
+
 <div class="janela" id="janela-zerar-placar" role="dialog" aria-modal="true" aria-labelledby="titulo-zerar-placar" hidden>
   <div class="janela-topo">
     <h2 id="titulo-zerar-placar">Zerar o placar?</h2>

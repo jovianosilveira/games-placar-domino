@@ -16,6 +16,7 @@
     </div>
   </form>
   <p class="aviso" id="aviso-jogador" role="alert" hidden></p>
+  <p class="mesa-cheia" id="mesa-cheia" hidden>Mesa completa: 4 jogadores. Errou um nome? Toque nele para corrigir.</p>
 
   <ul class="lista-jogadores" id="lista-jogadores"></ul>
   <div class="vz vz-inline" id="vazio-jogadores" hidden>
@@ -25,7 +26,10 @@
   </div>
 </section>
 
-<button type="button" class="btn btn-primario btn-grande" id="btn-sortear">{{ icone('embaralhar') }}<span>Sortear duplas</span></button>
+<div class="acoes" id="montar-duplas">
+  <button type="button" class="btn btn-primario btn-grande" id="btn-sortear">{{ icone('embaralhar') }}<span>Sortear duplas</span></button>
+  <button type="button" class="btn btn-secundario btn-grande" id="btn-escolher">{{ icone('pessoas') }}<span>Escolher duplas</span></button>
+</div>
 <p class="aviso" id="aviso-sorteio" role="alert" hidden></p>
 
 <section class="resultado" id="resultado" hidden>
@@ -35,6 +39,7 @@
   <div class="acoes">
     <button type="button" class="btn btn-primario" id="btn-comecar">{{ icone('seta') }}<span>Começar partida</span></button>
     <button type="button" class="btn btn-secundario" id="btn-ressortear">{{ icone('embaralhar') }}<span>Sortear de novo</span></button>
+    <button type="button" class="btn btn-secundario" id="btn-reescolher">{{ icone('pessoas') }}<span>Escolher duplas</span></button>
     <button type="button" class="btn btn-perigo-leve" id="btn-zerar">{{ icone('lixeira') }}<span>Zerar</span></button>
   </div>
 </section>
@@ -42,12 +47,14 @@
 <template id="tpl-jogador">
   <li class="cv-row">
     <span class="avatar" aria-hidden="true"></span>
-    <span class="jog-nome"></span>
+    <button type="button" class="jog-nome-btn"><span class="jog-nome"></span>{{ icone('lapis', 'jog-lapis') }}</button>
     <span class="joga-rotulo">Joga</span>
     <span class="cv-sw"><input type="checkbox"><label></label></span>
     <button type="button" class="btn-icone btn-remover">{{ icone('lixeira') }}</button>
   </li>
 </template>
+
+<template id="ic-fechar-modelo">{{ icone('fechar') }}</template>
 
 <template id="tpl-dupla">
   <div class="card-dupla">
@@ -80,6 +87,40 @@
   <div class="janela-pe">
     <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
     <button type="button" class="btn btn-primario" id="btn-confirmar-comecar">Começar</button>
+  </div>
+</div>
+
+<div class="janela" id="janela-nome" role="dialog" aria-modal="true" aria-labelledby="titulo-nome" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-nome">Corrigir nome</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <form class="janela-corpo" id="form-nome" novalidate>
+    <label class="rotulo" for="nome-novo">Nome do jogador</label>
+    <input id="nome-novo" class="input" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+    <p class="texto-medio">O nome muda também nas duplas, na partida e no placar.</p>
+    <p class="aviso" id="aviso-nome" role="alert" hidden></p>
+  </form>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
+    <button type="submit" form="form-nome" class="btn btn-primario">Salvar</button>
+  </div>
+</div>
+
+<div class="janela" id="janela-escolher" role="dialog" aria-modal="true" aria-labelledby="titulo-escolher" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-escolher">Escolher duplas</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <div class="janela-corpo">
+    <p class="texto-medio" id="escolher-ajuda">Toque em duas pessoas para formar a Dupla 1.</p>
+    <div class="escolher-nomes" id="escolher-nomes"></div>
+    <div class="escolher-duplas" id="escolher-duplas"></div>
+    <p class="aviso" id="aviso-escolher" role="alert" hidden></p>
+  </div>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
+    <button type="button" class="btn btn-primario" id="btn-salvar-duplas" disabled>Pronto</button>
   </div>
 </div>
 

@@ -26,11 +26,12 @@ def _vencedora(total_a, total_b, meta):
 
 def partida_aberta():
     partida = db.query_one(
-        "SELECT id, a1, a2, b1, b2, meta, ordem_json, saidor_idx FROM partidas "
-        "WHERE D_E_L_E_T = 0 AND status = 'em_jogo' ORDER BY id DESC LIMIT 1"
+        "SELECT id, a1, a2, b1, b2, meta, ordem_json, saidor_idx, status FROM partidas "
+        "WHERE D_E_L_E_T = 0 AND status IN ('em_jogo', 'corrigindo') ORDER BY id DESC LIMIT 1"
     )
     if not partida:
         return None
+    partida["corrigindo"] = partida.pop("status") == "corrigindo"
     pontos = db.query(
         "SELECT id, lado, valor FROM pontos WHERE D_E_L_E_T = 0 AND partida_id = %s ORDER BY id",
         (partida["id"],),
@@ -75,7 +76,7 @@ def fechar_partida_aberta():
         )
     db.execute(
         "UPDATE partidas SET status = 'abandonada', datestamp_update = CURRENT_TIMESTAMP "
-        "WHERE status = 'em_jogo' AND D_E_L_E_T = 0"
+        "WHERE status IN ('em_jogo', 'corrigindo') AND D_E_L_E_T = 0"
     )
 
 
@@ -201,12 +202,43 @@ def encerrar(partida_id):
     aberta = partida_aberta()
     if not aberta or aberta["id"] != partida_id:
         return erro("Essa partida já foi fechada. Recarregue a página.", 404)
+    if aberta["corrigindo"] and not aberta["vencedora"]:
+        return erro(f"Nenhuma dupla chegou em {aberta['meta']}. Confira os pontos antes de salvar.")
     db.execute(
         "UPDATE partidas SET status = 'encerrada', vencedora = %s, "
         "datestamp_update = CURRENT_TIMESTAMP WHERE id = %s",
         (aberta["vencedora"], partida_id),
     )
     log_evento("EDICAO_REGISTRO_CRITICO", tabela="partidas", id=partida_id)
+    return _resposta()
+
+
+@bp.post("/api/partidas/<int:partida_id>/corrigir")
+def corrigir(partida_id):
+    """Reabre uma partida do placar para corrigir pontos. Salvar correção fecha de novo."""
+    alvo = db.query_one(
+        "SELECT id FROM partidas WHERE id = %s AND D_E_L_E_T = 0 AND status = 'encerrada'",
+        (partida_id,),
+    )
+    if not alvo:
+        return erro("Essa partida não está mais no placar. Recarregue a página.", 404)
+    aberta = partida_aberta()
+    if aberta and aberta["id"] != partida_id:
+        if aberta["pontos"]:
+            return erro(
+                "Tem uma partida em andamento com pontos. Termine ela antes de corrigir outra.", 409
+            )
+        db.execute(
+            "UPDATE partidas SET status = 'abandonada', datestamp_update = CURRENT_TIMESTAMP "
+            "WHERE id = %s",
+            (aberta["id"],),
+        )
+    db.execute(
+        "UPDATE partidas SET status = 'corrigindo', vencedora = NULL, "
+        "datestamp_update = CURRENT_TIMESTAMP WHERE id = %s",
+        (partida_id,),
+    )
+    log_evento("EDICAO_REGISTRO_CRITICO", tabela="partidas", id=partida_id, acao="corrigir")
     return _resposta()
 
 

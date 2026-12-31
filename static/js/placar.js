@@ -9,6 +9,7 @@
   var btnZerar = document.getElementById('btn-zerar-placar');
   var tplDupla = document.getElementById('tpl-dupla-placar');
   var tplPartida = document.getElementById('tpl-partida-placar');
+  var corrigirId = null;
 
   // O servidor grava em UTC ("AAAA-MM-DD HH:MM:SS"); mostra no horário do celular.
   function quando(texto) {
@@ -45,6 +46,15 @@
       li.querySelector('.historico-pontos').textContent = p.pontos_vencedores + ' a ' + p.pontos_perdedores;
       li.querySelector('.historico-perd').textContent = 'Contra ' + p.perdedores;
       li.querySelector('.historico-quando').textContent = quando(p.quando) + ' · meta ' + p.meta;
+      var lapis = li.querySelector('.btn-corrigir');
+      lapis.setAttribute('aria-label', 'Corrigir a partida de ' + p.vencedores + ' contra ' + p.perdedores);
+      lapis.addEventListener('click', function () {
+        corrigirId = p.id;
+        document.getElementById('corrigir-venc').textContent = p.vencedores;
+        document.getElementById('corrigir-perd').textContent = p.perdedores;
+        D.aviso(document.getElementById('aviso-corrigir'), '');
+        D.abrirJanela('janela-corrigir');
+      });
       listaPartidas.appendChild(li);
     });
   }
@@ -54,6 +64,18 @@
       desenhar(await D.api('GET', '/api/placar'));
     } catch (e) { D.toast(e.message, 'erro'); }
   }
+
+  document.getElementById('btn-confirmar-corrigir').addEventListener('click', async function () {
+    var botao = this;
+    botao.disabled = true;
+    try {
+      await D.api('POST', '/api/partidas/' + corrigirId + '/corrigir', {}, 'Abrindo a partida');
+      window.location.href = '/partida';
+    } catch (e) {
+      D.aviso(document.getElementById('aviso-corrigir'), e.message);
+      botao.disabled = false;
+    }
+  });
 
   btnZerar.addEventListener('click', function () { D.abrirJanela('janela-zerar-placar'); });
   document.getElementById('btn-confirmar-zerar-placar').addEventListener('click', async function () {

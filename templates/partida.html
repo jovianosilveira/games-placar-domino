@@ -10,6 +10,11 @@
 </div>
 
 <section class="placar" id="com-partida" hidden>
+  <div class="card corrigindo" id="aviso-corrigindo" hidden>
+    <p class="corrigindo-titulo">Corrigindo partida do placar</p>
+    <p class="texto-medio" id="corrigindo-situacao"></p>
+    <button type="button" class="btn btn-primario btn-largo" id="btn-salvar-correcao">{{ icone('trofeu') }}<span>Salvar correção</span></button>
+  </div>
   <div class="colunas" id="colunas">
     <div class="coluna coluna-a" data-lado="A">
       <div class="time-topo">
@@ -29,8 +34,10 @@
     </div>
   </div>
 
-  <p class="meta-linha">Meta: <strong id="meta"></strong> pontos</p>
-  <p class="dica">{{ icone('trocar') }}<span>Ponto na dupla errada? Arraste para o outro lado ou toque no lápis.</span></p>
+  <div class="meta-barra">
+    <p class="meta-linha">Meta: <strong id="meta"></strong> pontos</p>
+    <button type="button" class="btn-icone btn-ajuda" id="btn-ajuda-ponto" aria-label="Ponto na dupla errada? Veja como corrigir">{{ icone('info') }}</button>
+  </div>
 </section>
 
 <button type="button" class="faixa-saidor" id="faixa-saidor" hidden>
@@ -97,6 +104,20 @@
   <div class="janela-pe">
     <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
     <button type="submit" form="form-editar" class="btn btn-primario">Salvar</button>
+  </div>
+</div>
+
+<div class="janela" id="janela-ajuda-ponto" role="dialog" aria-modal="true" aria-labelledby="titulo-ajuda-ponto" hidden>
+  <div class="janela-topo">
+    <h2 id="titulo-ajuda-ponto">Ponto na dupla errada?</h2>
+    <button type="button" class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+  </div>
+  <div class="janela-corpo">
+    <p class="ajuda-item">{{ icone('alca') }}<span>Segure o ponto e arraste para a outra dupla.</span></p>
+    <p class="ajuda-item">{{ icone('lapis') }}<span>Ou toque no lápis do ponto e escolha Passar para a outra dupla.</span></p>
+  </div>
+  <div class="janela-pe">
+    <button type="button" class="btn btn-primario" data-fechar>Entendi</button>
   </div>
 </div>
 
