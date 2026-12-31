@@ -40,7 +40,11 @@ Foi feito para o celular, com cara de aplicativo, letra grande e botões grandes
 
 **Em todas as telas**
 - Tema **Claro** ou **Escuro**, guardado no celular.
-- Instala como aplicativo e abre em tela cheia. Quem abre pelo navegador do celular vê uma janelinha **Instalar o app** (no Android, com o botão Instalar; no iPhone, o caminho pelo Compartilhar). **Agora não** esconde por 3 dias.
+- Instala como aplicativo e abre em tela cheia. Quem abre pelo navegador do celular vê uma janelinha **Instalar o app** com o caminho do seu aparelho. **Agora não** esconde por 3 dias.
+  - **Android (Chrome):** toque em **Instalar** na janelinha. Sem o botão: menu ⋮ e depois **Instalar app** ou **Adicionar à tela inicial**.
+  - **iPhone, no Chrome:** toque no quadrado com a seta para cima, **à esquerda do endereço**, depois em **Ver Mais** e em **Adicionar à Tela de Início**. Cuidado: o *Compartilhar o Chrome* do menu ⋯ compartilha o próprio Chrome, não a página.
+  - **iPhone, no Safari:** toque em **Compartilhar**, depois em **Ver Mais** e em **Adicionar à Tela de Início**.
+  - Depois, abra sempre pelo ícone na tela inicial: é assim que ele abre em tela cheia.
 - **Senha master** opcional: cada celular digita uma vez e fica lembrado por 1 ano.
 
 ## Rodar no seu computador
