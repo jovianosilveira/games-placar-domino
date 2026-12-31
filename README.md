@@ -1,4 +1,18 @@
+<p align="center">
+  <img src="docs/capa.jpg" alt="Placar de Dominó: pedras de dominó caindo em fila numa mesa, à noite">
+</p>
+
 # Placar de Dominó
+
+[![](https://img.shields.io/badge/Autor-Joviano_Silveira-red.svg)](https://www.joviano.com/)
+[![](https://img.shields.io/badge/Feito_na-F%C3%A1brica_de_Apps-orange.svg)](https://www.joviano.com/vitrine/mentoria-fabrica)
+[![](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![](https://img.shields.io/badge/Flask-3.1-black.svg)](https://flask.palletsprojects.com/)
+[![](https://img.shields.io/badge/SQLite-banco_local-blueviolet.svg)](https://www.sqlite.org/)
+[![](https://img.shields.io/badge/Licen%C3%A7a-MIT-green.svg)](LICENSE)
+[![](https://img.shields.io/badge/Linkedin-blue.svg)](https://www.linkedin.com/in/jovianosilveira/)
+[![](https://img.shields.io/badge/Youtube-red.svg)](https://www.youtube.com/jovianosilveira)
+[![](https://img.shields.io/badge/Instagram-blueviolet.svg)](https://www.instagram.com/jovi.silveira/)
 
 Aplicativo web para a mesa de dominó em duplas: **sorteia as duplas**, **marca os pontos** da partida, mostra **quem sai em cada rodada** e guarda o **placar de vitórias** da noite.
 
@@ -49,7 +63,39 @@ Foi feito para o celular, com cara de aplicativo, letra grande e botões grandes
 
 ## Rodar no seu computador
 
-Precisa do [Python](https://www.python.org/downloads/) 3.10 ou mais novo. No Linux e no macOS, troque `python` por `python3` se o comando não existir.
+### Windows: um comando só
+
+Abra o **PowerShell** (aperte a tecla Windows, digite `PowerShell` e Enter), cole a linha abaixo e aperte Enter:
+
+```powershell
+irm https://raw.githubusercontent.com/jovianosilveira/games-placar-domino/main/instalar.ps1 | iex
+```
+
+Ele faz tudo sozinho, em 4 passos, e no fim o app abre no navegador:
+
+1. **Confere o Python.** Precisa do 3.10 ou mais novo. Se não tiver, instala o Python 3.12 pelo winget, o instalador de programas do próprio Windows.
+2. **Baixa o app** para a pasta `games-placar-domino-main`, dentro da sua pasta de usuário.
+3. **Instala o que o app precisa.**
+4. **Abre o app** em `http://127.0.0.1:5000`.
+
+Para fechar, aperte `Ctrl+C` na janela do PowerShell. Para abrir de novo, rode o mesmo comando: ele pega a versão mais nova e não apaga o placar salvo.
+
+> Quer ler antes de rodar? O comando executa o arquivo [instalar.ps1](instalar.ps1) deste repositório.
+> Se o Python acabou de ser instalado e a janela pedir, feche o PowerShell, abra de novo e rode o mesmo comando.
+
+### macOS ou Linux: um comando só
+
+No Terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jovianosilveira/games-placar-domino/main/instalar.sh | bash
+```
+
+Faz os mesmos 4 passos com o arquivo [instalar.sh](instalar.sh). Sem o Python 3.10, ele instala pelo Homebrew no macOS ou pelo apt no Ubuntu e no Debian; fora disso, mostra onde baixar.
+
+### Passo a passo, na mão
+
+Precisa do [Python](https://www.python.org/downloads/) 3.10 ou mais novo. Para conferir, rode `python --version` (no Linux e no macOS, `python3 --version`). No Linux e no macOS, troque `python` por `python3` se o comando não existir.
 
 ```bash
 git clone https://github.com/jovianosilveira/games-placar-domino.git
@@ -180,6 +226,16 @@ static/                CSS, JavaScript puro, fonte, ícones e manifesto
 ```
 
 Stack: Python, Flask 3.1, SQLite, gunicorn, HTML, CSS e JavaScript puros, sem framework de front e sem etapa de build.
+
+## Feito na Fábrica de Apps
+
+<p align="center">
+  <a href="https://www.joviano.com/vitrine/mentoria-fabrica"><img src="https://raw.githubusercontent.com/jovianosilveira/img/master/fabrica-de-apps/propaganda.jpg" alt="Fábrica de Apps, mentoria com Joviano Silveira: construa o seu app com IA, do problema real até o ar, com o método GENESIS"></a>
+</p>
+
+Este app foi feito com IA e com o **método GENESIS**, o mesmo que se usa na **Fábrica de Apps**, a mentoria do Joviano Silveira. Lá você constrói o seu próprio sistema, do problema real até o app no ar, com aulas ao vivo, Hot Seat, grupo e apoio individual. Não precisa saber programar: precisa querer construir.
+
+**[Conheça a mentoria Fábrica de Apps](https://www.joviano.com/vitrine/mentoria-fabrica)**
 
 ## Licença
 
