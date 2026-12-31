@@ -13,6 +13,7 @@
 [![](https://img.shields.io/badge/Linkedin-blue.svg)](https://www.linkedin.com/in/jovianosilveira/)
 [![](https://img.shields.io/badge/Youtube-red.svg)](https://www.youtube.com/jovianosilveira)
 [![](https://img.shields.io/badge/Instagram-blueviolet.svg)](https://www.instagram.com/jovi.silveira/)
+[![](https://img.shields.io/badge/TikTok-black.svg)](https://www.tiktok.com/@jovi.silveira)
 
 Aplicativo web para a mesa de dominó em duplas: **sorteia as duplas**, **marca os pontos** da partida, mostra **quem sai em cada rodada** e guarda o **placar de vitórias** da noite.
 
@@ -233,13 +234,26 @@ Stack: Python, Flask 3.1, SQLite, gunicorn, HTML, CSS e JavaScript puros, sem fr
   <a href="https://link.joviano.com/gh-domino"><img src="https://raw.githubusercontent.com/jovianosilveira/img/master/fabrica-de-apps/propaganda.jpg" alt="Fábrica de Apps, mentoria com Joviano Silveira: construa o seu app com IA, do problema real até o ar, com o método GENESIS"></a>
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/jovianosilveira/img/master/fabrica-de-apps/quem-criou.jpg" alt="Joviano Silveira, quem criou a Fábrica de Apps: educador, criador, sempre aprendiz, trabalha com dados de contabilidade desde 2006 e é Microsoft MVP em Data Platform desde 2022">
-</p>
-
 Este app foi feito com IA e com o **método GENESIS**, o mesmo que se usa na **Fábrica de Apps**, a mentoria do Joviano Silveira. Lá você constrói o seu próprio sistema, do problema real até o app no ar, com aulas ao vivo, Hot Seat, grupo e apoio individual. Não precisa saber programar: precisa querer construir.
 
 **[Conheça a mentoria Fábrica de Apps](https://link.joviano.com/gh-domino)**
+
+### Quem criou a Fábrica de Apps
+
+<img src="https://raw.githubusercontent.com/jovianosilveira/img/master/fabrica-de-apps/joviano-redondo.png" alt="Joviano Silveira, o Jovi" width="140" align="left">
+
+**Joviano Silveira, o Jovi** · educador, criador, sempre aprendiz
+
+Trabalha com dados de contabilidade desde 2006, entre indústria, auditoria e controladoria. Fundou a Black Eagle, escola de Excel, Power Query, SQL, Power BI e Python, e é Microsoft MVP em Data Platform desde 2022. Em 2026 criou a Mentoria Fábrica de Apps e o método GENESIS, para construir sistemas com IA.
+
+[![](https://img.shields.io/badge/Mentoria-F%C3%A1brica_de_Apps-orange.svg)](https://link.joviano.com/gh-domino)
+[![](https://img.shields.io/badge/Nossa_hist%C3%B3ria-joviano.com-red.svg)](https://www.joviano.com/sobre)
+[![](https://img.shields.io/badge/Linkedin-blue.svg)](https://www.linkedin.com/in/jovianosilveira/)
+[![](https://img.shields.io/badge/Youtube-red.svg)](https://www.youtube.com/@jovianosilveira)
+[![](https://img.shields.io/badge/Instagram-blueviolet.svg)](https://www.instagram.com/jovi.silveira/)
+[![](https://img.shields.io/badge/TikTok-black.svg)](https://www.tiktok.com/@jovi.silveira)
+
+<br clear="left">
 
 ## Licença
 
