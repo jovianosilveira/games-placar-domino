@@ -46,6 +46,12 @@ def criar_app():
             app.static_folder, "manifest.webmanifest", mimetype="application/manifest+json"
         )
 
+    @app.get("/sw.js")
+    def service_worker():
+        resp = send_from_directory(app.static_folder, "sw.js", mimetype="application/javascript")
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
     @app.errorhandler(404)
     def nao_achou(_erro):
         if request.path.startswith("/api/"):

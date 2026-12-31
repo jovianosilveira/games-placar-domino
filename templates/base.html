@@ -47,6 +47,31 @@
   <div class="janela-fundo" id="janela-fundo" hidden></div>
   {% block janelas %}{% endblock %}
 
+  {% if aba %}
+  <div class="janela" id="janela-instalar" role="dialog" aria-modal="true" aria-labelledby="titulo-instalar" hidden>
+    <div class="janela-topo">
+      <h2 id="titulo-instalar">Instalar o app Dominó</h2>
+      <button type="button" class="btn-icone" id="btn-instalar-fechar" aria-label="Fechar">{{ icone('fechar') }}</button>
+    </div>
+    <div class="janela-corpo">
+      <p class="texto-grande">Abre em tela cheia, direto pelo ícone, sem a barra do navegador.</p>
+      <div id="instalar-android" hidden>
+        <p class="ajuda-item">{{ icone('menu') }}<span>Toque no menu do Chrome, os três pontinhos no canto de cima.</span></p>
+        <p class="ajuda-item">{{ icone('baixar') }}<span>Escolha Instalar app ou Adicionar à tela inicial.</span></p>
+      </div>
+      <div id="instalar-iphone" hidden>
+        <p class="ajuda-item">{{ icone('compartilhar') }}<span>Toque em Compartilhar, o quadrado com a seta para cima.</span></p>
+        <p class="ajuda-item">{{ icone('mais') }}<span>Escolha Adicionar à Tela de Início.</span></p>
+      </div>
+    </div>
+    <div class="janela-pe">
+      <button type="button" class="btn btn-secundario" id="btn-instalar-depois">Agora não</button>
+      <button type="button" class="btn btn-primario" id="btn-instalar-sim" hidden>{{ icone('baixar') }}<span>Instalar</span></button>
+      <button type="button" class="btn btn-primario" id="btn-instalar-ok" hidden>Entendi</button>
+    </div>
+  </div>
+  {% endif %}
+
   <div class="carregando" id="carregando" hidden>
     <span class="spinner-circle" aria-hidden="true"></span>
     <span class="loading-text" id="carregando-texto">Salvando</span>
@@ -54,6 +79,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="/static/js/api.js"></script>
+  <script src="/static/js/instalar.js"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

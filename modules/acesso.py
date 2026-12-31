@@ -15,7 +15,7 @@ from modules.comum import corpo_json, erro
 
 bp = Blueprint("acesso", __name__)
 
-LIVRES = ("/entrar", "/api/entrar", "/health", "/manifest.webmanifest", "/static/", "/favicon.ico")
+LIVRES = ("/entrar", "/api/entrar", "/health", "/manifest.webmanifest", "/sw.js", "/static/", "/favicon.ico")
 MAX_ERROS = 5
 BLOQUEIO_SEG = 600
 _erros = {}  # ip -> [senhas erradas seguidas, bloqueado até (monotonic)]

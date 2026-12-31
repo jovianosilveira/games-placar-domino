@@ -40,7 +40,7 @@ Foi feito para o celular, com cara de aplicativo, letra grande e botões grandes
 
 **Em todas as telas**
 - Tema **Claro** ou **Escuro**, guardado no celular.
-- Instala como aplicativo e abre em tela cheia: no Chrome do celular, menu ⋮ e depois **Adicionar à tela inicial**.
+- Instala como aplicativo e abre em tela cheia. Quem abre pelo navegador do celular vê uma janelinha **Instalar o app** (no Android, com o botão Instalar; no iPhone, o caminho pelo Compartilhar). **Agora não** esconde por 3 dias.
 - **Senha master** opcional: cada celular digita uma vez e fica lembrado por 1 ano.
 
 ## Rodar no seu computador
