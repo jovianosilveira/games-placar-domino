@@ -13,6 +13,7 @@
   var ua = navigator.userAgent || '';
   var iphone = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
+  var chromeIphone = /CriOS/i.test(ua); // Chrome do iPhone: o Compartilhar fica à esquerda do endereço
   var pedido = null; // evento do Chrome para instalar com um toque
   var D = window.Domino;
 
@@ -37,7 +38,8 @@
     if (instalado() || adiado()) return;
     if (document.body.classList.contains('janela-aberta')) return; // não atropela outra janela
     document.getElementById('instalar-android').hidden = modo !== 'android';
-    document.getElementById('instalar-iphone').hidden = modo !== 'iphone';
+    document.getElementById('instalar-iphone-chrome').hidden = !(modo === 'iphone' && chromeIphone);
+    document.getElementById('instalar-iphone').hidden = !(modo === 'iphone' && !chromeIphone);
     document.getElementById('btn-instalar-sim').hidden = modo !== 'botao';
     document.getElementById('btn-instalar-ok').hidden = modo === 'botao';
     D.abrirJanela('janela-instalar');
